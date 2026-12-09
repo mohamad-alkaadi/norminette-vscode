@@ -1,0 +1,36 @@
+{
+  "name": "norminette-active",
+  "displayName": "Norminette Active File",
+  "description": "Runs norminette only on the active .c/.h file when it is opened or saved, and shows the results as diagnostics.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Linters"],
+  "keywords": ["norminette", "42", "c", "linter", "norm"],
+  "activationEvents": ["onLanguage:c", "onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Norminette Active",
+      "properties": {
+        "norminetteActive.commandPath": {
+          "type": "string",
+          "default": "norminette",
+          "markdownDescription": "Command used to run norminette. Override with an absolute path (e.g. `/home/anton/.local/bin/norminette`) if it is not on the PATH seen by VS Code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
